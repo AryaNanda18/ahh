@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine's Day</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: black;
+        }
+
+        /* FULL SCREEN VIDEO */
+        #bgvideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        /* Center text */
+        .center-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .big-msg {
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 0, 150, 1);
+            animation: fadeIn 1.5s ease-out, pulse 3s infinite;
+        }
+
+        .love-msg {
+            color: #ffd9e8;
+            margin-top: 20px;
+            font-size: 2rem;
+            animation: fadeIn 2.5s ease-out, pulse 4s infinite;
+            text-shadow: 0 0 15px rgba(255, 0, 150, 1);
+        }
+
+        /* Flower falling */
+        .flower {
+            position: fixed;
+            top: -10px;
+            font-size: 30px;
+            animation: fall 5s linear infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Tap message */
+        #tapMsg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.4rem;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 20;
+            animation: fadeIn 2s ease-in-out infinite alternate;
+        }
+        /* Fade out animation */
+@keyframes fadeOutSlow {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.hideText {
+    animation: fadeOutSlow 2s forwards;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- FULL SCREEN VIDEO -->
+    <video id="bgvideo" autoplay muted loop playsinline>
+        <source src="WhatsApp Video 2026-02-12 at 22.34.57.mp4" type="video/mp4">
+    </video>
+
+    <!-- Center text -->
+    <div class="center-box">
+        <div class="big-msg">
+            Happy Valentine’s Day<br>nte Ashimaniiii ❤️
+        </div>
+
+        <div class="love-msg">
+            I love you sooo much ❤️🥺
+        </div>
+    </div>
+
+    <!-- Tap to enable audio -->
+    <div id="tapMsg">Tap anywhere to enable audio 🔊</div>
+
+    <!-- Flower sprinkle -->
+    <script>
+    const flowers = ["🌸","💮","🌺","🌷","🌼","💐"];
+
+    function createFlower() {
+        const flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (3 + Math.random() * 4) + "s";
+        flower.style.opacity = Math.random() + 0.3;
+        document.body.appendChild(flower);
+
+        setTimeout(() => flower.remove(), 5000);
+    }
+
+    setInterval(createFlower, 250);
+
+    // UNMUTE VIDEO AUDIO ON TAP
+    document.body.addEventListener('click', function () {
+        const video = document.getElementById('bgvideo');
+        video.muted = false;
+        video.play();
+        document.getElementById('tapMsg').style.display = "none";
+    });
+
+    // REMOVE TEXT AFTER 5 SECONDS
+    setTimeout(() => {
+        const textBox = document.querySelector(".center-box");
+        textBox.classList.add("hideText");   // fade out
+        
+        setTimeout(() => {
+            textBox.style.display = "none";  // fully remove after fade
+        }, 2000); // match fadeOut animation duration
+    }, 5000);
+</script>
+
+
+</body>
+</html>

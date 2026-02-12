@@ -1,0 +1,74 @@
+<!-- tasks.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine Tasks</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #ffe2ec;
+            text-align: center;
+        }
+        h1 {
+            margin-top: 40px;
+            font-size: 2.5rem;
+            color: #c20043;
+        }
+        .question-box {
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            background: #ff7aa2;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover { background: #d6004c; }
+        #result { font-size: 1.3rem; margin-top: 15px; color: #c20043; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Answer This to Unlock the Surprise ❤️</h1>
+
+    <div class="question-box">
+        <h2>Which one is the cutest?</h2>
+
+        <button onclick="check('wrong')">Batman 😎</button>
+        <button onclick="check('wrong')">nandu🐶</button>
+        <button onclick="check('right')">Ashimanii😳💘</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function check(ans) {
+            const res = document.getElementById('result');
+
+            if(ans === 'right') {
+                res.innerHTML = "Yesss correct 💖🥺! ini next question...";
+
+                setTimeout(() => {
+                    window.location.href = "task2.html";  
+                }, 1000);
+
+            } else {
+                res.innerHTML = "Wrong 😭 try again!";
+            }
+        }
+    </script>
+</body>
+</html>
